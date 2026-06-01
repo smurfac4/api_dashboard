@@ -5,7 +5,7 @@ class CreateWidgets < ActiveRecord::Migration[8.1]
       t.string :title, null: false
       t.integer :widget_type, null: false
       t.integer :position
-      t.jsonb :config, default: {}
+      t.json :config, default: {}
 
       t.timestamps
     end

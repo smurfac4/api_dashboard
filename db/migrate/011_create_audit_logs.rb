@@ -6,7 +6,7 @@ class CreateAuditLogs < ActiveRecord::Migration[8.1]
       t.references :organization, null: false, foreign_key: true
       t.string :resource_type
       t.bigint :resource_id
-      t.jsonb :changes, default: {}
+      t.json :changes, default: {}
 
       t.timestamps
     end

@@ -5,7 +5,7 @@ class CreateDataSources < ActiveRecord::Migration[8.1]
       t.references :organization, null: false, foreign_key: true
       t.string :name, null: false
       t.integer :source_type, default: 0
-      t.jsonb :config, default: {}
+      t.json :config, default: {}
       t.integer :status, default: 0
       t.text :last_error
       t.datetime :last_fetched_at

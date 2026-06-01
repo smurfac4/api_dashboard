@@ -6,8 +6,8 @@ class CreateReports < ActiveRecord::Migration[8.1]
       t.string :title, null: false
       t.integer :report_type, default: 0
       t.integer :status, default: 0
-      t.jsonb :config, default: {}
-      t.jsonb :data, default: {}
+      t.json :config, default: {}
+      t.json :data, default: {}
       t.datetime :generated_at
       t.text :error_message
 
