@@ -2,7 +2,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  enum role: { user: 0, admin: 1, organization_owner: 2 }
+  enum :role, { user: 0, admin: 1, organization_owner: 2 }
 
   belongs_to :organization, optional: true
   has_many :api_keys, dependent: :destroy

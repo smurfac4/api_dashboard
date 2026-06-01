@@ -1,0 +1,42 @@
+<div class="admin-section">
+  <h1>Лог аудита #<%= @audit_log.id %></h1>
+  
+  <p>
+    <strong>Пользователь:</strong>
+    <%= link_to @audit_log.user&.email, admin_user_path(@audit_log.user) %>
+  </p>
+  
+  <p>
+    <strong>Действие:</strong>
+    <%= @audit_log.action_type %>
+  </p>
+  
+  <p>
+    <strong>Объект:</strong>
+    <%= @audit_log.resource_type %> #<%= @audit_log.resource_id %>
+  </p>
+  
+  <p>
+    <strong>Изменения:</strong>
+    <pre><%= JSON.pretty_generate(@audit_log.changes) %></pre>
+  </p>
+  
+  <p>
+    <strong>IP адрес:</strong>
+    <%= @audit_log.ip_address %>
+  </p>
+  
+  <p>
+    <strong>User Agent:</strong>
+    <%= truncate(@audit_log.user_agent, length: 100) %>
+  </p>
+  
+  <p>
+    <strong>Дата и время:</strong>
+    <%= @audit_log.created_at.strftime("%d.%m.%Y %H:%M:%S") %>
+  </p>
+  
+  <div class="actions">
+    <%= link_to "Вернуться", admin_audit_logs_path, class: "btn btn-secondary" %>
+  </div>
+</div>

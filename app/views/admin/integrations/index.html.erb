@@ -1,0 +1,38 @@
+<div class="admin-section">
+  <h1>Интеграции</h1>
+  
+  <%= link_to "Добавить интеграцию", new_admin_integration_path, class: "btn btn-primary" %>
+  
+  <% if @integrations.any? %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Тип</th>
+          <th>Статус</th>
+          <th>Организация</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @integrations.each do |integration| %>
+          <tr>
+            <td><%= integration.id %></td>
+            <td><%= integration.name %></td>
+            <td><%= integration.provider %></td>
+            <td><span class="badge badge-<%= integration.status == 'active' ? 'success' : 'danger' %>"><%= integration.status %></span></td>
+            <td><%= integration.organization&.name %></td>
+            <td>
+              <%= link_to "Просмотр", admin_integration_path(integration), class: "btn btn-sm btn-info" %>
+              <%= link_to "Редактировать", edit_admin_integration_path(integration), class: "btn btn-sm btn-warning" %>
+              <%= link_to "Удалить", admin_integration_path(integration), method: :delete, data: { confirm: "Вы уверены?" }, class: "btn btn-sm btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Интеграции не найдены.</p>
+  <% end %>
+</div>

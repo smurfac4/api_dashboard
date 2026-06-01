@@ -1,0 +1,36 @@
+<div class="admin-section">
+  <h1>Организации</h1>
+  
+  <%= link_to "Добавить организацию", new_admin_organization_path, class: "btn btn-primary" %>
+  
+  <% if @organizations.any? %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Slug</th>
+          <th>Описание</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @organizations.each do |org| %>
+          <tr>
+            <td><%= org.id %></td>
+            <td><%= org.name %></td>
+            <td><%= org.slug %></td>
+            <td><%= truncate(org.description, length: 50) %></td>
+            <td>
+              <%= link_to "Просмотр", admin_organization_path(org), class: "btn btn-sm btn-info" %>
+              <%= link_to "Редактировать", edit_admin_organization_path(org), class: "btn btn-sm btn-warning" %>
+              <%= link_to "Удалить", admin_organization_path(org), method: :delete, data: { confirm: "Вы уверены?" }, class: "btn btn-sm btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Организации не найдены.</p>
+  <% end %>
+</div>

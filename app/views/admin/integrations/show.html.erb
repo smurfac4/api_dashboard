@@ -1,0 +1,36 @@
+<div class="admin-section">
+  <h1><%= @integration.name %></h1>
+  
+  <p>
+    <strong>Тип:</strong>
+    <%= @integration.provider %>
+  </p>
+  
+  <p>
+    <strong>Статус:</strong>
+    <span class="badge badge-<%= @integration.status == 'active' ? 'success' : 'danger' %>"><%= @integration.status %></span>
+  </p>
+  
+  <p>
+    <strong>Организация:</strong>
+    <%= link_to @integration.organization&.name, admin_organization_path(@integration.organization) %>
+  </p>
+  
+  <p>
+    <strong>API Key:</strong>
+    <%= @integration.api_key %>
+  </p>
+  
+  <% if @integration.last_error.present? %>
+    <p>
+      <strong>Последняя ошибка:</strong>
+      <%= @integration.last_error %>
+    </p>
+  <% end %>
+  
+  <div class="actions">
+    <%= link_to "Редактировать", edit_admin_integration_path(@integration), class: "btn btn-warning" %>
+    <%= link_to "Удалить", admin_integration_path(@integration), method: :delete, data: { confirm: "Вы уверены?" }, class: "btn btn-danger" %>
+    <%= link_to "Вернуться", admin_integrations_path, class: "btn btn-secondary" %>
+  </div>
+</div>

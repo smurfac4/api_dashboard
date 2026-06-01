@@ -1,0 +1,47 @@
+<%= form_with(model: [ :admin, integration ], local: true) do |form| %>
+  <% if integration.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(integration.errors.count, "ошибка") %></h2>
+      <ul>
+        <% integration.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :provider %>
+    <%= form.select :provider, { GitHub: 'github', Stripe: 'stripe', Slack: 'slack', Google Analytics: 'google_analytics', Zendesk: 'zendesk', Custom API: 'custom_api' }, {}, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :organization_id %>
+    <%= form.collection_select :organization_id, Organization.all, :id, :name, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :api_key %>
+    <%= form.password_field :api_key, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :api_secret %>
+    <%= form.password_field :api_secret, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :status %>
+    <%= form.select :status, { Active: 'active', Inactive: 'inactive', Error: 'error' }, {}, class: "form-control" %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Отмена", admin_integrations_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

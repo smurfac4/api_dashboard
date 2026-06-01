@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+
+      .navbar {
+        background-color: #1867c0;
+        color: white;
+        padding: 15px 30px;
+        margin-bottom: 30px;
+      }
+
+      .navbar h1 {
+        font-size: 24px;
+        margin: 0;
+      }
+
+      .navbar-links {
+        margin-top: 10px;
+      }
+
+      .navbar-links a {
+        color: white;
+        text-decoration: none;
+        margin-right: 20px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+      }
+
+      .navbar-links a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .navbar-links a.active {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .admin-section {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .admin-section h1 {
+        margin-bottom: 20px;
+        font-size: 28px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 14px;
+        transition: background-color 0.2s;
+      }
+
+      .btn-primary {
+        background-color: #1867c0;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #0d47a1;
+      }
+
+      .btn-secondary {
+        background-color: #666;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background-color: #555;
+      }
+
+      .btn-info {
+        background-color: #2196F3;
+        color: white;
+      }
+
+      .btn-info:hover {
+        background-color: #1976D2;
+      }
+
+      .btn-warning {
+        background-color: #FF9800;
+        color: white;
+      }
+
+      .btn-warning:hover {
+        background-color: #E68900;
+      }
+
+      .btn-danger {
+        background-color: #f44336;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background-color: #da190b;
+      }
+
+      .btn-sm {
+        padding: 5px 10px;
+        font-size: 12px;
+        margin-right: 5px;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      .table thead {
+        background-color: #f9f9f9;
+        border-bottom: 2px solid #ddd;
+      }
+
+      .table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: bold;
+      }
+
+      .table td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .table tbody tr:hover {
+        background-color: #f5f5f5;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .badge-success {
+        background-color: #4CAF50;
+        color: white;
+      }
+
+      .badge-danger {
+        background-color: #f44336;
+        color: white;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .actions {
+        margin-top: 20px;
+      }
+
+      .error {
+        color: #f44336;
+        background-color: #ffebee;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+      }
+
+      .success {
+        color: #4CAF50;
+        background-color: #e8f5e9;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <h1>📊 Admin Dashboard</h1>
+      <div class="navbar-links">
+        <%= link_to "Пользователи", admin_users_path, class: "#{current_page?(admin_users_path) ? 'active' : ''}" %>
+        <%= link_to "Организации", admin_organizations_path, class: "#{current_page?(admin_organizations_path) ? 'active' : ''}" %>
+        <%= link_to "Интеграции", admin_integrations_path, class: "#{current_page?(admin_integrations_path) ? 'active' : ''}" %>
+        <%= link_to "Логи аудита", admin_audit_logs_path, class: "#{current_page?(admin_audit_logs_path) ? 'active' : ''}" %>
+        <%= link_to "На главную", root_path %>
+      </div>
+    </div>
+
+    <div class="container">
+      <% if notice %>
+        <div class="success"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="error"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>
